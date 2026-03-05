@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSINT Tools &amp; Resources</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+      border-bottom: 1px solid #30363d;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #58a6ff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 1rem;
+    }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin: 1.5rem auto 0;
+      max-width: 520px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border-radius: 6px 0 0 6px;
+      border: 1px solid #30363d;
+      background: #161b22;
+      color: #c9d1d9;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-bar input:focus { border-color: #58a6ff; }
+
+    .search-bar button {
+      padding: 0.6rem 1.1rem;
+      border: 1px solid #58a6ff;
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+      background: #58a6ff;
+      color: #0d1117;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .search-bar button:hover { background: #79c0ff; }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .category {
+      margin-bottom: 2.5rem;
+    }
+
+    .category h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #58a6ff;
+      border-left: 4px solid #58a6ff;
+      padding-left: 0.75rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .tool-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      transition: border-color 0.2s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .tool-card:hover {
+      border-color: #58a6ff;
+      transform: translateY(-2px);
+    }
+
+    .tool-card a {
+      color: #79c0ff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .tool-card a:hover { text-decoration: underline; }
+
+    .tool-card p {
+      color: #8b949e;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #1f2937;
+      color: #58a6ff;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      padding: 0.1rem 0.55rem;
+      margin-top: 0.15rem;
+      width: fit-content;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #484f58;
+      font-size: 0.8rem;
+      border-top: 1px solid #21262d;
+    }
+
+    footer a { color: #58a6ff; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.7rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔍 OSINT Tools &amp; Resources</h1>
+  <p>A curated collection of Open Source Intelligence tools for research and investigation</p>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Filter tools…" aria-label="Filter tools" />
+    <button id="searchBtn">Search</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- People Search -->
+  <section class="category" data-category="People Search">
+    <h2>👤 People Search</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://www.pipl.com" target="_blank" rel="noopener noreferrer">Pipl</a>
+        <p>Deep web people search engine with personal profiles, contact info, and social accounts.</p>
+        <span class="tag">people</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.spokeo.com" target="_blank" rel="noopener noreferrer">Spokeo</a>
+        <p>Aggregates public records, social accounts, and contact information.</p>
+        <span class="tag">people</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.truepeoplesearch.com" target="_blank" rel="noopener noreferrer">TruePeopleSearch</a>
+        <p>Free people search with addresses, phone numbers, and associated names.</p>
+        <span class="tag">people</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.beenverified.com" target="_blank" rel="noopener noreferrer">BeenVerified</a>
+        <p>Background check service covering criminal records, contact info, and more.</p>
+        <span class="tag">people</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.whitepages.com" target="_blank" rel="noopener noreferrer">Whitepages</a>
+        <p>US phone, address, and people lookup service.</p>
+        <span class="tag">people</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Username &amp; Social Media -->
+  <section class="category" data-category="Username Social Media">
+    <h2>📱 Username &amp; Social Media</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://sherlock-project.github.io" target="_blank" rel="noopener noreferrer">Sherlock</a>
+        <p>Hunt down social media accounts by username across 300+ websites.</p>
+        <span class="tag">username</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://namechk.com" target="_blank" rel="noopener noreferrer">Namechk</a>
+        <p>Check username availability across dozens of social platforms simultaneously.</p>
+        <span class="tag">username</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://whatsmyname.app" target="_blank" rel="noopener noreferrer">WhatsMyName</a>
+        <p>Open-source username enumeration tool with a large list of supported sites.</p>
+        <span class="tag">username</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.social-searcher.com" target="_blank" rel="noopener noreferrer">Social Searcher</a>
+        <p>Real-time social media search engine across multiple platforms.</p>
+        <span class="tag">social</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://tinfoleak.com" target="_blank" rel="noopener noreferrer">Tinfoleak</a>
+        <p>Twitter intelligence tool for analyzing public activity, locations, and devices.</p>
+        <span class="tag">social</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email Investigation -->
+  <section class="category" data-category="Email Investigation">
+    <h2>📧 Email Investigation</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://hunter.io" target="_blank" rel="noopener noreferrer">Hunter.io</a>
+        <p>Find professional email addresses associated with any domain.</p>
+        <span class="tag">email</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>
+        <p>Check if an email address has appeared in known data breaches.</p>
+        <span class="tag">email</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://epieos.com" target="_blank" rel="noopener noreferrer">Epieos</a>
+        <p>Reverse email lookup – discovers linked Google accounts, names, and social profiles.</p>
+        <span class="tag">email</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.emailrep.io" target="_blank" rel="noopener noreferrer">EmailRep</a>
+        <p>Evaluate email address reputation and risk based on signals across the web.</p>
+        <span class="tag">email</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://mxtoolbox.com" target="_blank" rel="noopener noreferrer">MXToolbox</a>
+        <p>Analyze email headers, DNS records, blacklists, and mail server configuration.</p>
+        <span class="tag">email</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Domain &amp; WHOIS -->
+  <section class="category" data-category="Domain WHOIS DNS">
+    <h2>🌐 Domain, WHOIS &amp; DNS</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://whois.domaintools.com" target="_blank" rel="noopener noreferrer">DomainTools WHOIS</a>
+        <p>Comprehensive WHOIS lookup with historical records and reverse lookups.</p>
+        <span class="tag">domain</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.viewdns.info" target="_blank" rel="noopener noreferrer">ViewDNS</a>
+        <p>DNS lookup, reverse IP, IP history, and many other DNS tools in one place.</p>
+        <span class="tag">dns</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://dnsdumpster.com" target="_blank" rel="noopener noreferrer">DNSDumpster</a>
+        <p>Free domain research tool to discover hosts related to a given domain.</p>
+        <span class="tag">dns</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://crt.sh" target="_blank" rel="noopener noreferrer">crt.sh</a>
+        <p>Certificate Transparency log search for discovering subdomains via SSL certificates.</p>
+        <span class="tag">domain</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://builtwith.com" target="_blank" rel="noopener noreferrer">BuiltWith</a>
+        <p>Reveal the technology stack behind any website (CMS, frameworks, hosting, analytics).</p>
+        <span class="tag">domain</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IP &amp; Network -->
+  <section class="category" data-category="IP Network">
+    <h2>🖥️ IP &amp; Network</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://www.shodan.io" target="_blank" rel="noopener noreferrer">Shodan</a>
+        <p>Search engine for Internet-connected devices; discover open ports, services, and vulnerabilities.</p>
+        <span class="tag">network</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://censys.io" target="_blank" rel="noopener noreferrer">Censys</a>
+        <p>Attack surface intelligence – scan and monitor internet-facing assets in real time.</p>
+        <span class="tag">network</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://ipinfo.io" target="_blank" rel="noopener noreferrer">IPinfo</a>
+        <p>IP address data API for geolocation, ASN, carrier, and privacy detection.</p>
+        <span class="tag">ip</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.abuseipdb.com" target="_blank" rel="noopener noreferrer">AbuseIPDB</a>
+        <p>Community-driven IP address blacklist for reporting and checking malicious IPs.</p>
+        <span class="tag">ip</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.virustotal.com" target="_blank" rel="noopener noreferrer">VirusTotal</a>
+        <p>Analyze files, URLs, domains, and IPs for malware using 70+ antivirus scanners.</p>
+        <span class="tag">network</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geolocation -->
+  <section class="category" data-category="Geolocation Maps">
+    <h2>🗺️ Geolocation &amp; Maps</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        <p>Satellite imagery, street view, and location-based intelligence gathering.</p>
+        <span class="tag">geo</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.bing.com/maps" target="_blank" rel="noopener noreferrer">Bing Maps</a>
+        <p>Bird's-eye view imagery and street-level photos as an alternative to Google Maps.</p>
+        <span class="tag">geo</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.wikimapia.org" target="_blank" rel="noopener noreferrer">Wikimapia</a>
+        <p>Collaborative mapping project with user-described places and points of interest.</p>
+        <span class="tag">geo</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.geoiptool.com" target="_blank" rel="noopener noreferrer">GeoIP Tool</a>
+        <p>Map an IP address to its physical location, ISP, and organization details.</p>
+        <span class="tag">geo</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+        <p>Free, community-built world map useful for cross-referencing location data.</p>
+        <span class="tag">geo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image &amp; Video -->
+  <section class="category" data-category="Image Video Reverse Search">
+    <h2>🖼️ Image &amp; Video</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://images.google.com" target="_blank" rel="noopener noreferrer">Google Reverse Image Search</a>
+        <p>Find similar images, discover the origin of photos, and identify subjects.</p>
+        <span class="tag">image</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://tineye.com" target="_blank" rel="noopener noreferrer">TinEye</a>
+        <p>Reverse image search engine that tracks where photos appear online.</p>
+        <span class="tag">image</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.yandex.com/images" target="_blank" rel="noopener noreferrer">Yandex Images</a>
+        <p>Powerful reverse image search often yielding better results for faces.</p>
+        <span class="tag">image</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://exifdata.com" target="_blank" rel="noopener noreferrer">Exif Data Viewer</a>
+        <p>Extract embedded EXIF metadata (GPS, camera, timestamp) from image files.</p>
+        <span class="tag">image</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.invid-project.eu/tools-and-services/invid-verification-plugin" target="_blank" rel="noopener noreferrer">InVID / WeVerify</a>
+        <p>Video verification toolkit for keyframe extraction and reverse video search.</p>
+        <span class="tag">video</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Web & Leaks -->
+  <section class="category" data-category="Dark Web Leaks Breach">
+    <h2>🕶️ Dark Web &amp; Breach Monitoring</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://dehashed.com" target="_blank" rel="noopener noreferrer">DeHashed</a>
+        <p>Search leaked databases for emails, usernames, passwords (hashed), IPs, and more.</p>
+        <span class="tag">breach</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://intelx.io" target="_blank" rel="noopener noreferrer">Intelligence X</a>
+        <p>Search engine for the dark web, data leaks, and historical archived content.</p>
+        <span class="tag">dark web</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://leakcheck.io" target="_blank" rel="noopener noreferrer">LeakCheck</a>
+        <p>Check if credentials have been leaked; supports email, username, and phone queries.</p>
+        <span class="tag">breach</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.onionland.io" target="_blank" rel="noopener noreferrer">Onionland Search</a>
+        <p>Surface-web search engine indexing .onion dark web sites.</p>
+        <span class="tag">dark web</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Engines & Archives -->
+  <section class="category" data-category="Search Engines Archives">
+    <h2>🔎 Search Engines &amp; Archives</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://web.archive.org" target="_blank" rel="noopener noreferrer">Wayback Machine</a>
+        <p>Access archived snapshots of websites; find historical content and deleted pages.</p>
+        <span class="tag">archive</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.google.com/advanced_search" target="_blank" rel="noopener noreferrer">Google Advanced Search</a>
+        <p>Use Google's advanced operators (site:, filetype:, inurl:) for targeted searches.</p>
+        <span class="tag">search</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://search.yahoo.com" target="_blank" rel="noopener noreferrer">Yahoo Search</a>
+        <p>Alternative search engine that can surface different results from Google.</p>
+        <span class="tag">search</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://www.pastebin.com" target="_blank" rel="noopener noreferrer">Pastebin</a>
+        <p>Search public pastes for leaked credentials, code, and sensitive information.</p>
+        <span class="tag">search</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://psbdmp.ws" target="_blank" rel="noopener noreferrer">PSBDMP</a>
+        <p>Pastebin dump search engine for finding leaked data across multiple paste sites.</p>
+        <span class="tag">search</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frameworks & All-in-One -->
+  <section class="category" data-category="Frameworks All-in-One">
+    <h2>🛠️ Frameworks &amp; All-in-One Platforms</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <a href="https://www.maltego.com" target="_blank" rel="noopener noreferrer">Maltego</a>
+        <p>Visual link analysis platform for mapping relationships between entities.</p>
+        <span class="tag">framework</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://osintframework.com" target="_blank" rel="noopener noreferrer">OSINT Framework</a>
+        <p>Interactive mind-map of OSINT tools organized by target type and use case.</p>
+        <span class="tag">framework</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://spiderfoot.net" target="_blank" rel="noopener noreferrer">SpiderFoot</a>
+        <p>Open-source automation tool that aggregates data from hundreds of OSINT sources.</p>
+        <span class="tag">framework</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://start.me/p/rx9Qdx/osint" target="_blank" rel="noopener noreferrer">OSINT Start.me</a>
+        <p>Community-curated start page with hundreds of categorized OSINT resources.</p>
+        <span class="tag">framework</span>
+      </div>
+      <div class="tool-card">
+        <a href="https://recon-ng.com" target="_blank" rel="noopener noreferrer">Recon-ng</a>
+        <p>Modular web reconnaissance framework with a marketplace of data-gathering modules.</p>
+        <span class="tag">framework</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    For educational and lawful research purposes only. &nbsp;|&nbsp;
+    <a href="https://github.com/rameshkkumar1/rameshkkumar1.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </p>
+</footer>
+
+<script>
+  (function () {
+    var input = document.getElementById('searchInput');
+
+    function filterTools() {
+      var query = input.value.toLowerCase().trim();
+      var categories = document.querySelectorAll('.category');
+
+      categories.forEach(function (cat) {
+        var cards = cat.querySelectorAll('.tool-card');
+        var anyVisible = false;
+
+        cards.forEach(function (card) {
+          var text = card.textContent.toLowerCase();
+          var match = !query || text.includes(query);
+          card.style.display = match ? '' : 'none';
+          if (match) anyVisible = true;
+        });
+
+        cat.style.display = anyVisible ? '' : 'none';
+      });
+    }
+
+    // Wire up live search and button click
+    input.addEventListener('input', filterTools);
+    document.getElementById('searchBtn').addEventListener('click', filterTools);
+  })();
+</script>
+
+</body>
+</html>
